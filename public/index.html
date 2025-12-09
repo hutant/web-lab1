@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Міні-магазин</title>
+</head>
+<body>
+  <h1>Список товарів</h1>
+
+  <button id="loadBtn">Load items</button>
+
+  <ul id="itemsList"></ul>
+
+  <script>
+    const loadBtn = document.getElementById('loadBtn');
+    const itemsList = document.getElementById('itemsList');
+
+    loadBtn.addEventListener('click', async () => {
+      const res = await fetch('/items');
+      const data = await res.json();
+
+      itemsList.innerHTML = '';
+
+      data.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.id + ': ' + item.name;
+        itemsList.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
